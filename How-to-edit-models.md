@@ -7,23 +7,27 @@ step 2
 install nexus buddy, you can review the files using the gr2_viewer bundled with the app.
 
 step 3:
-to extract the 3d model, to nb2
+to extract the 3d model, to nb2 using nexus
 
 step 4
-install and setup blender
+install and setup blender 2.79, import scripts
 
 step 5
 import to blender, make edits, export to  br2
+step 5x: remove uv map if you dont want to link a texture.
+apply weights on all vertices or else it will fail.
+match modifiers to armature (skeleton)
+
 
 step 6, replace meshes with new br2
 
-step 7, apply modifiers
+step 7, apply modifiers to original modiers. modifiers use .dd3 files if no modifiers exist
 
 step 8
-compress
+compress  lz.py -c {.\new gr2 file path} to recompress
 
 animation:
-continuin from step 5;
+continuing from step 5;
 step 5.b
 extract animation. using nexus
 step5c
@@ -35,19 +39,19 @@ edit or creat animation
 step 6 export mesh to fbx as well
 
 
-dtep 8
+step 8
 import original gr2 animation
 step 7, import animation form fbx file. make sure there are no meshes
 export to gr2 , either make the same name to overwrite the mesh (i.e _idle). or make a new file and reference the new animation through the sjson file.
 
-addditional thoughts:
+additional thoughts:
 boundary issue:
 
 fully custom models and bone struct
 
 theory:
 
-future if the project doesnt immediatly get forgotten about:
+future if the project doesn't immediately get forgotten about:
 
 
 
