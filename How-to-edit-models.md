@@ -60,3 +60,5 @@ extract models: https://forums.civfanatics.com/threads/extract-gr2-to-blender-wi
 editing animations: https://forums.civfanatics.com/threads/extract-gr2-animations-into-blender-and-re-import-to-civ-v-civ-be.564873/
 blender scripts: https://forums.civfanatics.com/resources/blender-scripts-for-civilization-v-and-civilization-vi.25925/
 compress and decompress lz4: https://github.com/Huss-9/LZ4-Compression-algorithm
+blender 2.79: https://download.blender.org/release/Blender2.79/
+blender 2.49: https://download.blender.org/release/Blender2.49b/
