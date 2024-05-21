@@ -1,7 +1,9 @@
 Welcome to the Nexus-Buddy-Hades-2 wiki!
 This will be the initial documentation on how to find, decompress, extract, modify, patch, and re compress 3d models in hades 2.
+Reference links are at the bottom.
+
 step 1
-pull down the lz4 python files and use the python lz.py -d {.\filename} to decompress, and  lz.py -c {.\filename} to recompress
+pull down the lz4 python files and use the python lz.py -d {.\filename} to decompress, and  lz.py -c {.\filename} to re compress
 
 step 2 
 install nexus buddy, you can review the files using the gr2_viewer bundled with the app and the nexus buddy 2 tool.
@@ -21,18 +23,20 @@ import to blender, make edits* (see blender section below), export to  br2
 step 6, replace meshes with new br2
 ![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/4a83a91c-c308-4a18-929f-4e1a3b18c026)
 
-step 7, apply modifiers to original modiers. modifiers use .dd3 files if no modifiers exist
+step 7, apply modifiers to original meshes. modifiers use .dds files if no modifiers exist
 ![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/c90698a1-f06e-48e5-bf56-8302efc44f8e)
 
-step 7b, create a new modifier and apply your own dds material. its still a little unclear what takes priority when it comes to textures and materials. There is a UV map path to a texture, and a texture or texture reference in the Gr2,
+step 7b, create a new modifier and apply your own .dds material. its still a little unclear what takes priority when it comes to textures and materials. There is a UV map path to a texture, and a texture or texture reference in the Gr2,
 ![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/cba2d2f3-31d4-4826-9b87-0f869cb07117)
 
 step 8
-compress  lz.py -c {.\new gr2 file path} to re compress.
+compress.  lz.py -c {.\new gr2 file path}
 
 step 9
 If you are replacing a model, (keep a backup of the original). otherwise, replace the old Model.Gr2.LZ4.
 In theory, you should be able to reference a new model using the SJson files and simply point the path to the new model.
+
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/274872ec-be1f-4808-a3b2-81695d026f15)
 
 blender:
 Modeling notes:
@@ -84,7 +88,7 @@ continue from where you left off.
 
 Animation Notes:
 
-animation:
+animation: WIP
 step 1
 when in nexus, open the animation gr2, then export animation to NA2
 ![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/b705fc69-6624-4b83-865c-8331b533db3e)
@@ -97,48 +101,40 @@ in addition, making the animation edits are also out of my wheelhouse. you tube 
 step 4
 once animations are ready, export model to fbx.
 
-step 5:
-nexus stuff
-step 6 save
-step 7 package up and upload
+step 5
+the idea should be to import the fbx see the animation, then select save animation.
+that being said i struggled with this part and couldnt get it to work.
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/7c30f42e-e303-4aa4-b7a4-9872e724d519)
 
-
-continuing from step 5;
-in nexus, open the original gr2 file, then 
-step 5.b
-extract animation. using nexus
-step5c
-import animation into same 3d model as mesh
-
-step 5d
-edit or creat animation
-
-step 6 export mesh to fbx as well
-
-
-step 8
-import original gr2 animation
+step 6
+then you would follow the same pattern as earlier and export convert to an lz4 and import the file.
 
 
 additional thoughts:
 boundary issue:
-UV map
-fully custom models and bone struct
+when editing and overwriting some models, the boundary breaks (weapons for example)
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/de2c053d-4396-461d-bbd1-1c2f106c00d3)
+Nexus overwrites only the mesh and models, that being said, it overwrites all meshes even if they arent linked to a model (which all gr2 files seem to do). its either this or some other value that determines the boundary of a model when it renders in game.
 
-
+Plans to update
 future if the project doesn't immediately get forgotten about:
-currently working on a rework of nexus. im trying to put together all the pieces required to get everything to work with more up to date versions.
-hopefully i can mix in both lslib and nexus buddy together. 
-
-
+currently working on a rework of nexus to be a bit more hades specific. I
+m trying to put together all the pieces required to get everything to work with more up to date versions. (i.e how the export works, and bundling the lz4 packaging)
+hopefully i can mix in both lslib and nexus buddy together. since both have their strengths but both miss out on specific hades 2 structures.
 
 
 
 reference links:
 nexus buddy 2 source: https://forums.civfanatics.com/threads/nexus-buddy-2-granny-editor-for-civ-5.496855/
+
 extract models: https://forums.civfanatics.com/threads/extract-gr2-to-blender-with-mesh-and-skeleton-and-re-export-to-gr2.495207/
+
 editing animations: https://forums.civfanatics.com/threads/extract-gr2-animations-into-blender-and-re-import-to-civ-v-civ-be.564873/
+
 blender scripts: https://forums.civfanatics.com/resources/blender-scripts-for-civilization-v-and-civilization-vi.25925/
+
 compress and decompress lz4: https://github.com/Huss-9/LZ4-Compression-algorithm
+
 blender 2.79: https://download.blender.org/release/Blender2.79/
+
 blender 2.49: https://download.blender.org/release/Blender2.49b/
