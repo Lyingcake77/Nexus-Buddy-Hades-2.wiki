@@ -34,27 +34,6 @@ step 9
 If you are replacing a model, (keep a backup of the original). otherwise, replace the old Model.Gr2.LZ4.
 In theory, you should be able to reference a new model using the SJson files and simply point the path to the new model.
 
-
-animation:
-continuing from step 5;
-step 5.b
-extract animation. using nexus
-step5c
-import animation into same 3d model as mesh
-
-step 5d
-edit or creat animation
-
-step 6 export mesh to fbx as well
-
-
-step 8
-import original gr2 animation
-step 7, import animation form fbx file. make sure there are no meshes
-export to gr2 , either make the same name to overwrite the mesh (i.e _idle). or make a new file and reference the new animation through the sjson file.
-
-
-
 blender:
 Modeling notes:
 as someone who does not do 3d modelling and have only played around with it, this is my best attempt and making edits without breaking things accidentally. below are my techniques and findings for what can be done with the tools provided to me.
@@ -103,10 +82,42 @@ export to br2
 continue from where you left off.
 
 
-Animation note:
-
-
 Animation Notes:
+
+animation:
+step 1
+when in nexus, open the animation gr2, then export animation to NA2
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/b705fc69-6624-4b83-865c-8331b533db3e)
+step 2
+in blender, open the original 3d model br2, then import nb2. in this case, i am leaving off from the mesh edit. (some tweaks are needed to match bones with meshes) this is out of my wheel house.
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/57657fcb-e695-4856-850e-c6e82812736d)
+step 3
+in addition, making the animation edits are also out of my wheelhouse. you tube will have to be your friend. generally speaking, you'll need to open the animation section, open pose mode, and begin moving the skeletons around and applying the frame at each point.
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/d4f7943e-2251-4b08-8f7f-62e1d1949646)
+step 4
+once animations are ready, export model to fbx.
+
+step 5:
+nexus stuff
+step 6 save
+step 7 package up and upload
+
+
+continuing from step 5;
+in nexus, open the original gr2 file, then 
+step 5.b
+extract animation. using nexus
+step5c
+import animation into same 3d model as mesh
+
+step 5d
+edit or creat animation
+
+step 6 export mesh to fbx as well
+
+
+step 8
+import original gr2 animation
 
 
 additional thoughts:
