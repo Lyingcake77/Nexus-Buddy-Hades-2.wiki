@@ -23,7 +23,7 @@ import to blender, make edits* (see blender section below), export to  br2
 step 6, replace meshes with new br2
 ![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/4a83a91c-c308-4a18-929f-4e1a3b18c026)
 
-step 7, apply modifiers to original meshes. modifiers use .dds files if no modifiers exist
+step 7, apply modifiers to original meshes. modifiers use .dds files if no modifiers exist. If no modifiers are applied, the game crashes on startup.
 ![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/c90698a1-f06e-48e5-bf56-8302efc44f8e)
 
 step 7b, create a new modifier and apply your own .dds material. its still a little unclear what takes priority when it comes to textures and materials. There is a UV map path to a texture, and a texture or texture reference in the Gr2,
