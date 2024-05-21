@@ -4,27 +4,36 @@ step 1
 pull down the lz4 python files and use the python lz.py -d {.\filename} to decompress, and  lz.py -c {.\filename} to recompress
 
 step 2 
-install nexus buddy, you can review the files using the gr2_viewer bundled with the app.
+install nexus buddy, you can review the files using the gr2_viewer bundled with the app and the nexus buddy 2 tool.
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/24a5d934-697c-43e7-9d96-42b8f35c3910)
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/ec824276-ed4a-4e3f-96e5-95b6e6797f5f)
 
 step 3:
-to extract the 3d model, to nb2 using nexus
+open the Gr2 and extract the 3d model to nb2 using nexus
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/70718a15-4979-4880-9355-edb0dda073b1)
 
 step 4
 install and setup blender 2.79, import scripts
 
 step 5
-import to blender, make edits, export to  br2
-step 5x: remove uv map if you dont want to link a texture.
-apply weights on all vertices or else it will fail.
-match modifiers to armature (skeleton)
-
+import to blender, make edits* (see blender section below), export to  br2
 
 step 6, replace meshes with new br2
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/4a83a91c-c308-4a18-929f-4e1a3b18c026)
 
 step 7, apply modifiers to original modiers. modifiers use .dd3 files if no modifiers exist
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/c90698a1-f06e-48e5-bf56-8302efc44f8e)
+
+step 7b, create a new modifier and apply your own dds material. its still a little unclear what takes priority when it comes to textures and materials. There is a UV map path to a texture, and a texture or texture reference in the Gr2,
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/cba2d2f3-31d4-4826-9b87-0f869cb07117)
 
 step 8
-compress  lz.py -c {.\new gr2 file path} to recompress
+compress  lz.py -c {.\new gr2 file path} to re compress.
+
+step 9
+If you are replacing a model, (keep a backup of the original). otherwise, replace the old Model.Gr2.LZ4.
+In theory, you should be able to reference a new model using the SJson files and simply point the path to the new model.
+
 
 animation:
 continuing from step 5;
@@ -44,15 +53,71 @@ import original gr2 animation
 step 7, import animation form fbx file. make sure there are no meshes
 export to gr2 , either make the same name to overwrite the mesh (i.e _idle). or make a new file and reference the new animation through the sjson file.
 
+
+
+blender:
+Modeling notes:
+as someone who does not do 3d modelling and have only played around with it, this is my best attempt and making edits without breaking things accidentally. below are my techniques and findings for what can be done with the tools provided to me.
+step 1. after importing the nb2 file, review the items in the model. a skeleton (armature) probably shouldnt be messed with assuming you are altering the existing model. meshes need to be linked under the root and linked to the armature.
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/f6fb8046-f019-4f3c-83bb-9390173048f6)
+
+step 2: In this example, i will edit the weapon with a custom model.
+import obj
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/5d3504d6-75ae-443b-a61a-565db38cc71f)
+
+step 3
+press s to scale the new model to size.
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/5788d48a-1766-420b-87a6-fe57adbc0b9b)
+
+step 4
+select both models individually, enter edit model, press z to enter wire frame view. ctrl+mouse to highlight axe to and press x to delete highlighted vertices
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/7cd29149-6312-4059-922f-2e7cfd9cd3a8)
+
+step 5
+move new weapon to where the original axe existed, shift+d to duplicate object. 
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/5fdd9216-10a9-4587-ad0b-4ef3e90a0d98)
+
+step 6
+shift select the new object and the existing model in that order. press j to join objects together.
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/ed8fafea-f97e-4e51-82ab-bf2e8051990b)
+
+Do this for both sets. note that not all models are set up this way. in this case, one object is an outline whereas the other is a true mesh that has a texture applied. nexus at the moment also doesnt import one of the meshes not attached to a root skeleton.
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/3f2e7615-c4ce-4985-a4b4-b6dc78744faa)
+
+step 7
+apply weights on the new object mesh in both models. the br2 export doesnt work otherwise. press z to go into wire frame mode to apply the weight everywhere. do this for both objects. (MAKE SURE YOU WEIGHT EVERY VERTEX.)
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/df5c556b-8f6c-4698-baf5-f438d9e437b7)
+
+step 8
+if you are adding a competently new model, make sure the new model is a child of the root armature and that the following modifiers are applied.
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/c8dac6c8-42a8-4a68-ae3d-9fbbbb275645)
+
+step 8b
+vertex groups may be important as well when linking a bone to a specific part of the mesh. additionally, the UV map should be the metadata that links a model to a texture
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/e08963da-a2ca-4c9e-bccc-f6f715082ff8)
+
+step 9
+export to br2
+![image](https://github.com/Lyingcake77/Nexus-Buddy-Hades-2/assets/16807685/882461b6-1b07-46df-8107-3643cefde2fc)
+
+continue from where you left off.
+
+
+Animation note:
+
+
+Animation Notes:
+
+
 additional thoughts:
 boundary issue:
-
+UV map
 fully custom models and bone struct
 
-theory:
 
 future if the project doesn't immediately get forgotten about:
-
+currently working on a rework of nexus. im trying to put together all the pieces required to get everything to work with more up to date versions.
+hopefully i can mix in both lslib and nexus buddy together. 
 
 
 
